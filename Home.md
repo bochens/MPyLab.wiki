@@ -1,1 +1,5 @@
 Welcome to the MPyLab wiki!
+
+Documentation:
+
+- [`PyMPL` class](https://github.com/bochens/MPyLab/wiki/PyMPL-Class)
