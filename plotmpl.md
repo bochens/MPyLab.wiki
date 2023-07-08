@@ -52,6 +52,7 @@ Here's an example usage of the `plot_mpl_2d_timeseries` function:
 ```python
 from pympl import PyMPL
 import plotmpl
+import matplotlib.pyplot as plt
 
 mpl_file_path = '/path/to/mpl data folder'
 ap_file_path  = '/path/to/afterpulse file.bin'
