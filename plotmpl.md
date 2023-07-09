@@ -53,14 +53,24 @@ Here's an example usage of the `plot_mpl_2d_timeseries` function:
 from pympl import PyMPL
 import plotmpl
 import matplotlib.pyplot as plt
+import numpy as np
 
-mpl_file_path = '/path/to/mpl data folder'
-ap_file_path  = '/path/to/afterpulse file.bin'
-ov_file_path  = '/path/to/overlap file.bin'
-dt_file_path  = '/path/to/deadtime file.bin'
+mpl_file_path = '/Users/bochen/TAMU/mpl-py/test'
+ap_file_path = '/Users/bochen/TAMU/tamu_tracer/tracer_data/MPL_config_files/MMPL5051_Afterpulse_202302161704_15m_energy_fixed.bin'
+ov_file_path = '/Users/bochen/TAMU/tamu_tracer/tracer_data/MPL_config_files/MMPL5051_Overlap_202302211516_15m_energy_fixed.bin'
+dt_file_path = '/Users/bochen/TAMU/tamu_tracer/tracer_data/MPL_config_files/MMPL5051_SPCM34394_Deadtime11.bin'
 
 mpl_object = PyMPL(mpl_file_path, ap_file_path, ov_file_path, dt_file_path)
-fig1, ax1 = plt.subplots(nrows=1, ncols=1, figsize=(12,4))
-plotmpl.plot_mpl_2d_timeseries(mpl_object.datetime, mpl_object.range_edges, mpl_object.nrb_copol, fig=fig1, ax=ax1, range_max = 3)
+mpl_object.interpolate_data(np.datetime64('YYYY-MM-DDThh:mm'),np.datetime64('YYYY-MM-DDThh:mm'),60)
+
+fig0, ax0 = plt.subplots(nrows=1, ncols=1, figsize=(10,4))
+plotmpl.plot_mpl_2d_timeseries(mpl_object.datetime, mpl_object.range_edges, mpl_object.nrb_copol, fig=fig0, ax=ax0, range_max = 5, vmin=0, vmax=1)
+ax0.set_title('copol nrb')
+
+fig1, ax1 = plt.subplots(nrows=1, ncols=1, figsize=(10,4))
+plotmpl.plot_mpl_2d_timeseries(mpl_object.interpolated_datetime, mpl_object.range_edges, mpl_object.interpolated_nrb_copol, fig=fig1, ax=ax1, range_max = 5, vmin=0, vmax=1, color_map = plotmpl.lidar_gist)
+ax1.set_title('interpolated copol nrb')
+
+plt.show()
 ```
 
