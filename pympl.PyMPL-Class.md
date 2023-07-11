@@ -113,7 +113,7 @@ This method interpolates a single lidar data variable to a new time array.
 - `time_resolution`: Time resolution in seconds.
 - `gap_seconds`: Maximum gap in timestamps for interpolation.
 
-### `interpolate_data(self, start_time, end_time, time_resolution, gap_seconds=None)`
+### `interpolate_data(self, time_resolution , start_time=None, end_time=None, gap_seconds=None)`
 
 This method interpolates lidar data within a specified time range.
 
